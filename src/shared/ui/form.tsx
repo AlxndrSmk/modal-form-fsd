@@ -1,11 +1,10 @@
-import * as React from "react";
+"use client";
 
-import { cn } from "@/shared/lib/utils";
+import type { ComponentProps } from "react";
+import { FormProvider } from "react-hook-form";
 
-function Form({ className, ...props }: React.ComponentProps<"form">) {
-  return (
-    <form className={cn("grid gap-4", className)} data-slot="form" {...props} />
-  );
+function Form(props: ComponentProps<typeof FormProvider>) {
+  return <FormProvider {...props} />;
 }
 
 export { Form };
