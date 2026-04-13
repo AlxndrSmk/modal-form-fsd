@@ -1,10 +1,15 @@
 "use client";
 
-import type { ComponentProps } from "react";
-import { FormProvider } from "react-hook-form";
+import type { ReactNode } from "react";
+import type { FieldValues } from "react-hook-form";
+import { FormProvider, type UseFormReturn } from "react-hook-form";
 
-function Form(props: ComponentProps<typeof FormProvider>) {
-  return <FormProvider {...props} />;
+type FormProps<T extends FieldValues> = UseFormReturn<T> & {
+  children?: ReactNode;
+};
+
+function Form<T extends FieldValues>({ children, ...methods }: FormProps<T>) {
+  return <FormProvider {...methods}>{children}</FormProvider>;
 }
 
 export { Form };
