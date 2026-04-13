@@ -105,17 +105,27 @@ function ModalWindowTrigger({
   );
 }
 
-type ModalWindowBodyProps = React.ComponentProps<typeof DialogContent>;
+type ModalWindowBodyProps = Omit<
+  React.ComponentProps<typeof DialogContent>,
+  "children"
+> & {
+  children: React.ReactNode | ((api: ModalWindowApi) => React.ReactNode);
+};
 
 function ModalWindowBody({
   className,
   children,
   ...props
 }: ModalWindowBodyProps) {
-  useModalWindowContext("ModalWindow.Body");
+  const ctx = useModalWindowContext("ModalWindow.Body");
+  const api: ModalWindowApi = {
+    open: ctx.open,
+    close: ctx.close,
+    toggle: ctx.toggle,
+  };
   return (
     <DialogContent className={className} {...props}>
-      {children}
+      {typeof children === "function" ? children(api) : children}
     </DialogContent>
   );
 }
