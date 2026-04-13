@@ -1,8 +1,36 @@
 "use client";
 
-import type { UserCreateFormViewProps } from "../lib/user-create-form-view.types";
-import { UserCreateMainStep } from "./steps/user-create-main-step";
+import { UserCreateProfileStepView, UserCreateRoleStepView } from "./steps";
 
-export function UserCreateFormView(props: UserCreateFormViewProps) {
-  return <UserCreateMainStep {...props} />;
-}
+import type { UserCreateFormViewProps } from "../lib/user-create-view";
+
+export const UserCreateFormView = ({
+  fields,
+  isSubmitting,
+  stepIndex,
+  onNextStep,
+  onBackStep,
+}: UserCreateFormViewProps) => {
+  const { name, email, role } = fields;
+
+  if (stepIndex <= 0) {
+    return (
+      <UserCreateProfileStepView
+        name={name}
+        email={email}
+        isSubmitting={isSubmitting}
+        onNext={() => {
+          void onNextStep();
+        }}
+      />
+    );
+  }
+
+  return (
+    <UserCreateRoleStepView
+      role={role}
+      isSubmitting={isSubmitting}
+      onBack={onBackStep}
+    />
+  );
+};

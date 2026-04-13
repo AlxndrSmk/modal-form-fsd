@@ -1,1 +1,5 @@
-export { ModalWindow, type ModalWindowApi } from "./modal-window";
+export {
+  ModalWindow,
+  type ModalWindowApi,
+  type ModalWindowProps,
+} from "./modal-window";
