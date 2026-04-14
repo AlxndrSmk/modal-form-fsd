@@ -6,6 +6,7 @@
 
 html {
   height: 100%;
+  color-scheme: light;
 }
 
 html,
@@ -27,10 +28,8 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+html.dark {
+  color-scheme: dark;
 }
 
 @theme inline {

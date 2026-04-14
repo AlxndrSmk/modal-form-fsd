@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Wix_Madefor_Text } from "next/font/google";
+
+import { ThemeProvider } from "@/shared/lib/theme-provider";
+
 import "./globals.css";
 
 const wixMadeforText = Wix_Madefor_Text({
@@ -27,8 +30,18 @@ const RootLayout = ({
     <html
       lang="en"
       className={`${wixMadeforText.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
     >
-      <body>{children}</body>
+      <body>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+        </ThemeProvider>
+      </body>
     </html>
   );
 };
